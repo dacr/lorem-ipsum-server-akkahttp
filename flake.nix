@@ -43,6 +43,7 @@
           mkdir -p $out
           tar xf target/universal/lorem-ipsum-server-akkahttp.tgz --directory $out
           makeWrapper $out/bin/lorem-ipsum-server-akkahttp $out/bin/nix-lorem-ipsum \
+            --prefix JAVA_OPTS " " "-XX:+UseCompactObjectHeaders" \
             --set JAVA_HOME ${jdkHeadless} \
             --set PATH ${pkgs.lib.makeBinPath [
               pkgs.gnused
